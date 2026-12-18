@@ -81,7 +81,7 @@
                    (format-message "Nayra" 62)
                    "Nayra, you are the 62nd customer we serve today. Thank you!")
 
-      (test-equal? "format non-exceptional ordinal numeral 72 ending in nd even though it is a multiple of 12"
+      (test-equal? "format exceptional ordinal numeral 72 ending in nd even though it is a multiple of 12"
                    (format-message "Ugo" 72)
                    "Ugo, you are the 72nd customer we serve today. Thank you!")
 
@@ -89,7 +89,7 @@
                    (format-message "Boris" 91)
                    "Boris, you are the 91st customer we serve today. Thank you!")
 
-      (test-equal? "format exceptional ordinal numeral 100"
+      (test-equal? "format non-exceptional ordinal numeral 100"
                    (format-message "John" 100)
                    "John, you are the 100th customer we serve today. Thank you!")
 
