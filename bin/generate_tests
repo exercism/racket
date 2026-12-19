@@ -3,6 +3,7 @@
 """Test generator v1."""
 
 import json
+import pathlib
 import re
 import string
 
@@ -62,8 +63,8 @@ def generate(specs: pathlib.Path, exercise: pathlib.Path, check_only: bool) -> b
     """
     config = json.loads((exercise / ".meta/config.json").read_text())
     data = {
-        "cases": generator_lib.get_cases(specs, exercise, generator_lib.update_test_case),
-        "grouped_cases": generator_lib.get_grouped_cases(specs, exercise, generator_lib.update_test_case),
+        "cases": generator_lib.get_cases(specs, exercise, update_test_case),
+        "grouped_cases": generator_lib.get_grouped_cases(specs, exercise, update_test_case),
         "slug": exercise.name,
         "solution": config["files"]["solution"][0],
         "require_solution": f'(require "{config["files"]["solution"][0]}")',
@@ -79,9 +80,8 @@ def generate(specs: pathlib.Path, exercise: pathlib.Path, check_only: bool) -> b
 
     # Write the test file.
     test_file = exercise / config["files"]["test"][0]
-    if test_file.exists():
-        if test_file.read_text().strip() == out:
-            return False
+    if test_file.exists() and test_file.read_text().strip() == out:
+        return False
 
     # Write the test file.
     if not check_only:
