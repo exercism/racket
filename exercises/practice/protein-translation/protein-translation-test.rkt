@@ -117,7 +117,7 @@
                    (proteins "AUGAUG")
                    '("Methionine" "Methionine"))
 
-      (test-exn "Unknown amino acids, not part of a codon, can't translate"
+      (test-exn "Unknown nucleotides, not part of a codon, can't translate"
                 exn:fail? (lambda () (proteins "XYZ")))
 
       (test-exn "Incomplete RNA sequence can't translate"
