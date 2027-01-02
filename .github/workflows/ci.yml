@@ -22,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
-      - uses: Bogdanp/setup-racket@8889db76ff6cdc86df8aa09fdd1729cd090b7144
+      - uses: Bogdanp/setup-racket@bc44014285a059d4943211af178ad2383f2c2a1f
         with:
           architecture: x64
           distribution: minimal
